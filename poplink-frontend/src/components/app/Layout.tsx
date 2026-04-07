@@ -134,9 +134,11 @@ const Layout = () => {
                       <button className="text-green-500 hover:text-green-600 hover:cursor-pointer" title="Call">
                         <i className="ri-phone-line"></i>
                       </button>
-                      <button className="text-amber-500 hover:text-amber-600 hover:cursor-pointer" title="Video Call">
-                        <i className="ri-video-on-ai-line"></i>
-                      </button>
+                      <Link to='video-chat'>
+                        <button className="text-amber-500 hover:text-amber-600 hover:cursor-pointer" title="Video Call">
+                          <i className="ri-video-on-ai-line"></i>
+                        </button>
+                      </Link>
                     </div>
                   </div>
                 )
