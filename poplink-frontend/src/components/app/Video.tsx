@@ -2,7 +2,7 @@ import Button from "../shared/Button"
 
 const Video = () => {
     return (
-        <div className="space-y-8">
+        <div className="space-y-4">
             <div className="bg-black w-full h-0 relative pb-[56.25%] rounded-xl">
                 <video className="w-full h-full"></video>
                 <button className="absolute bottom-3 left-2 bg-slate-100/10 text-slate-100/80 py-1 px-3 rounded-xl text-xs">Ravindra Pratap Singh</button>
@@ -14,7 +14,7 @@ const Video = () => {
             <div className="grid grid-cols-4 gap-6">
                 <div className="bg-black w-full h-0 relative pb-[56.25%] rounded-xl">
                     <video className="w-full h-full"></video>
-                    <button className="absolute bottom-3 left-2 bg-slate-100/10 text-slate-100/80 py-1 px-3 rounded-xl text-xs">Ravindra Pratap Singh</button>
+                    <button className="absolute bottom-3 left-2 bg-slate-100/10 text-slate-100/80 py-1 px-3 rounded-xl text-xs">Shiv Singh</button>
                 </div>
 
                 <Button type="primary" icon="user-add-line">Add</Button>

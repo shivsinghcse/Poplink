@@ -5,6 +5,7 @@ import { useState } from "react"
 
 const Layout = () => {
   const [open, setOpen] = useState(true)
+  const [isMessageOpen, setIsMessageOpen] = useState(false)
   const {pathname} = useLocation()
 
   const menus = [
@@ -107,9 +108,48 @@ const Layout = () => {
       </section>
 
       {/* Right Sidebar */}
-      <aside className="w-100 py-8 px-1  h-full sticky top-0 overflow-auto">
+      <aside className={`w-100 bg-white ${isMessageOpen ? 'h-full sticky top-0 overflow-auto' : 'h-16 fixed bottom-0 right-0 overflow-hidden rounded-lg'}` } style={{transition: '0.3s'}}>
         <Card 
-          title="My Friends"
+          title={
+            <div className="flex justify-between items-center">
+              <h1>Suggested Friends</h1>
+              <button 
+                onClick={()=>setIsMessageOpen(!isMessageOpen)}
+                className="hover:cursor-pointer">
+                  {
+                    isMessageOpen ?
+                      <i className="ri-arrow-down-s-line text-2xl"></i>
+                    :
+                      <i className="ri-arrow-up-s-line text-2xl"></i>
+                  }
+              </button>
+            </div>
+          }
+          divider
+        >
+          <div className="space-y-2">
+            {
+              Array(8).fill(0).map((friend, index) => {
+                return (
+                  <div key={index} className="flex items-center justify-between p-3 rounded-lg bg-gray-50">
+                    <div className="flex items-center gap-3 ">
+                      <img src="/images/avatar.avif" alt="user-profile-image" className="w-15 h-15 rounded-full borde object-coverr"/>
+                      <h1 className="text- text-black font-medium leading-4 capitalize">Ajeet Singh</h1>
+                    </div>
+                    <button className="bg-indigo-500 hover:bg-indigo-600 py-1.5 px-3 rounded-md mt-1.5 text-sm text-white">
+                          <i className="ri-user-add-line mr-1"></i>
+                          Add Friend
+                        </button>
+                  </div>
+                )
+              })
+            }
+          </div>
+          
+        </Card>
+
+        <Card 
+          title='My Friends'
           divider
         >
           <div className="space-y-5">
@@ -128,12 +168,16 @@ const Layout = () => {
                     />
 
                     <div className="space-x-3">
-                      <button className="text-blue-500 hover:text-blue-600 hover:cursor-pointer" title="Chat">
-                        <i className="ri-chat-ai-line"></i>
-                      </button>
-                      <button className="text-green-500 hover:text-green-600 hover:cursor-pointer" title="Call">
-                        <i className="ri-phone-line"></i>
-                      </button>
+                      <Link to='chat'>
+                        <button className="text-blue-500 hover:text-blue-600 hover:cursor-pointer" title="Chat">
+                          <i className="ri-chat-ai-line"></i>
+                        </button>
+                      </Link>
+                      <Link to='audio-chat'>
+                        <button className="text-green-500 hover:text-green-600 hover:cursor-pointer" title="Call">
+                          <i className="ri-phone-line"></i>
+                        </button>
+                      </Link>
                       <Link to='video-chat'>
                         <button className="text-amber-500 hover:text-amber-600 hover:cursor-pointer" title="Video Call">
                           <i className="ri-video-on-ai-line"></i>
