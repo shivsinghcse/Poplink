@@ -1,18 +1,19 @@
 import type { FC, ReactNode } from "react";
 
 interface AvatarInterface {
-    title?: string | null | boolean,
-    subTitle?: ReactNode | null,
-    image?: string,
-    titleColor?: string,
-    subTitleColor?: string,
+    title?: string | null | boolean
+    subTitle?: ReactNode | null
+    image?: string
+    titleColor?: string
+    subTitleColor?: string
     size?: 'lg' | 'md'
+    key?: string | number
 }
 
-const Avatar: FC<AvatarInterface> = ({title, subTitle='subtitle missing', image, titleColor='#000000', subTitleColor='#ccc', size='lg'}) => {
+const Avatar: FC<AvatarInterface> = ({key=0, title, subTitle='subtitle missing', image, titleColor='#000000', subTitleColor='#ccc', size='lg'}) => {
 
     return (
-        <div className="flex gap-4 items-center">
+        <div key={key} className="flex gap-4 items-center">
             {
                 image &&
                 <img 

@@ -2,6 +2,7 @@ import { Link, Outlet, useLocation } from "react-router-dom"
 import Avatar from "../shared/Avatar"
 import Card from "../shared/Card"
 import { useState } from "react"
+import Dashboard from "./Dashboard"
 
 const Layout = () => {
   const [open, setOpen] = useState(true)
@@ -103,12 +104,14 @@ const Layout = () => {
           }
           divider
         >
-          <Outlet />
+          {
+            pathname === '/app' ? <Dashboard /> : <Outlet />
+          }
         </Card>
       </section>
 
       {/* Right Sidebar */}
-      <aside className={`w-100 bg-white ${isMessageOpen ? 'h-full sticky top-0 overflow-auto' : 'h-16 fixed bottom-0 right-0 overflow-hidden rounded-lg'}` } style={{transition: '0.3s'}}>
+      <aside className={`w-100 bg-white ${isMessageOpen ? 'h-full sticky top-0 overflow-y-autoauto' : 'h-16 fixed bottom-0 right-0 overflow-hidden rounded-lg'}` } style={{transition: '0.3s'}}>
         <Card 
           title={
             <div className="flex justify-between items-center">
@@ -136,10 +139,10 @@ const Layout = () => {
                       <img src="/images/avatar.avif" alt="user-profile-image" className="w-15 h-15 rounded-full borde object-coverr"/>
                       <h1 className="text- text-black font-medium leading-4 capitalize">Ajeet Singh</h1>
                     </div>
-                    <button className="bg-indigo-500 hover:bg-indigo-600 py-1.5 px-3 rounded-md mt-1.5 text-sm text-white">
-                          <i className="ri-user-add-line mr-1"></i>
-                          Add Friend
-                        </button>
+                    <button className="bg-indigo-500 hover:bg-indigo-600 py-1.5 px-3 rounded-md mt-1.5 text-sm text-white font-medium">
+                      <i className="ri-user-add-line mr-1"></i>
+                      Add Friend
+                    </button>
                   </div>
                 )
               })

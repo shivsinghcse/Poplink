@@ -1,15 +1,17 @@
 import { type ReactElement, type FC, type ReactNode } from 'react'
 
 interface CardInterface {
-    children?: ReactElement,
-    title?: ReactNode,
-    footer?: ReactElement,
-    divider?: boolean,
+    children?: ReactElement
+    title?: ReactNode
+    footer?: ReactElement
+    divider?: boolean
+    key?: string  | number
+    noPadding?: boolean
 }
 
-const Card: FC<CardInterface> = ({ children, title, footer, divider = false }) => {
+const Card: FC<CardInterface> = ({ key=0, children, title, footer, divider = false, noPadding=false }) => {
     return (
-        <div className='bg-white shadow-lg px-5 py-4 rounded-lg border border-gray-100 space-y-2'>
+        <div key={key} className={`bg-white shadow-lg ${noPadding ? 'p-0' : 'px-5 py-4'} rounded-lg border border-gray-100 space-y-2`}>
             {
                 title &&
                 <h1 className='text-lg font-semibold capitalize'>{title}</h1>
